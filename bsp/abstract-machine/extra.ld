@@ -1,5 +1,14 @@
+MEMORY {
+  sram : ORIGIN = 0x0f000000, LENGTH = 8K
+  mrom : ORIGIN = 0x20000000, LENGTH = 4K
+  flash : ORIGIN = 0x30000000, LENGTH = 0x10000000
+  psram : ORIGIN = 0x80000000, LENGTH = 0x400000
+}
+/* this is for npc with soc */
+
 SECTIONS {
   .data.extra : {
+    _edata_sa_start = .;
     /* section information for finsh shell */
     __fsymtab_start = .;
     KEEP(*(FSymTab))
@@ -27,12 +36,16 @@ SECTIONS {
     *(__am_apps.sdata*)
     __am_apps_data_end = .;
     . = ALIGN(8);
-  }
+    _edata_sa_end = .;
+  } > psram AT> flash : data
+  _edata_ma_start = LOADADDR(.data.extra);
+  _edata_ma_end = _edata_ma_start + SIZEOF(.data.extra);
 }
 INSERT BEFORE .data;
 
 SECTIONS {
-  .bss.extra : {
+  .bss.extra (NOLOAD) : {
+    _ebss_sa_start = .;
     . = ALIGN(8);
     __am_apps_bss_start = .;
     *(__am_apps.bss*)
@@ -40,6 +53,7 @@ SECTIONS {
     *(__am_apps.scommon*)
     __am_apps_bss_end = .;
     . = ALIGN(8);
-  }
-}
+    _ebss_sa_end = .;
+  } > psram AT> flash : bss
+} 
 INSERT BEFORE .bss;
