@@ -31,7 +31,7 @@ void __am_cte_init() {
 }
 
 void rt_hw_context_switch_to(rt_ubase_t to) {
-  printf("to= 0x%08x &to= 0x%08x\n *to= 0x%08x\n",to,&to,*((rt_ubase_t*)to));
+  // printf("to= 0x%08x &to= 0x%08x\n *to= 0x%08x\n",to,&to,*((rt_ubase_t*)to));
   asm volatile(
     "mv t0, %0;"
     "mv t1, %1;"

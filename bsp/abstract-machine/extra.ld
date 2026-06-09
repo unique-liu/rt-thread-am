@@ -3,6 +3,8 @@ MEMORY {
   mrom : ORIGIN = 0x20000000, LENGTH = 4K
   flash : ORIGIN = 0x30000000, LENGTH = 0x10000000
   psram : ORIGIN = 0x80000000, LENGTH = 0x400000
+  /* sdram : ORIGIN = 0x80000000, LENGTH = 0x400000 */
+  sdram : ORIGIN = 0xa0000000, LENGTH = 0x2000000
 }
 /* this is for npc with soc */
 
@@ -37,7 +39,7 @@ SECTIONS {
     __am_apps_data_end = .;
     . = ALIGN(8);
     _edata_sa_end = .;
-  } > psram AT> flash : data
+  } > sdram AT> flash : data
   _edata_ma_start = LOADADDR(.data.extra);
   _edata_ma_end = _edata_ma_start + SIZEOF(.data.extra);
 }
@@ -54,6 +56,6 @@ SECTIONS {
     __am_apps_bss_end = .;
     . = ALIGN(8);
     _ebss_sa_end = .;
-  } > psram AT> flash : bss
+  } > sdram AT> flash : bss
 } 
 INSERT BEFORE .bss;
