@@ -8,7 +8,13 @@ NAME = rtthread
 SRCS = $(shell find src -name "*.c")
 CFLAGS += -DHAVE_CCONFIG_H -D__RTTHREAD__
 CFLAGS += -Wno-nonnull-compare
+
+ifeq ($(ARCH),riscv32e-ysyxsoc) # select different .ld
 LDFLAGS += -T extra.ld
+else
+LDFLAGS += -T extra-nosoc.ld
+endif
+
 -include $(FILE_MK)
 -include $(AM_APPS_MK)
 include $(AM_HOME)/Makefile

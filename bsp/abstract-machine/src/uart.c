@@ -37,8 +37,11 @@ static int _uart_putc(struct rt_serial_device *serial, char c) {
 }
 
 static int _uart_getc(struct rt_serial_device *serial) {
-  // static const char *p = "help\ndate\nversion\nfree\nps\npwd\nls\nmemtrace\nmemcheck\nutest_list\n";
-  // return (*p != '\0' ? *(p ++) : -1);
+  static const char *p = "help\ndate\nversion\nfree\nps\npwd\nls\nmemtrace\nmemcheck\nutest_list\n";
+  if (*p != '\0') {
+    return *(p ++);
+  }
+  
   AM_UART_RX_T rx;
   ioe_read(AM_UART_RX, &rx);
   return (rx.data != 0xff ? rx.data : -1);
